@@ -714,7 +714,7 @@
 <!-- Navigation commune CMA : retour vers le portail et la matière -->
 <link rel="stylesheet" href="../../assets/retour-portail.css?v=1">
 <script src="../../assets/retour-portail.js?v=1" data-portal="../../index.html" data-section="physique-chimie" data-label="Esthétique · Année 2" defer></script>
-</head>
+<link rel="stylesheet" href="../../assets/memoire.css?v=1"><script src="../../assets/memoire.js?v=1" data-version="d37ee6304d34c5f4"></script></head>
 <body>
 
   <!-- EN-TÊTE OFFICIEL CMA -->
@@ -1618,7 +1618,7 @@
        ========================================================================== */
     function saveAttestData() {
       const name = document.getElementById('attestName').value;
-      localStorage.setItem('cma_apprentice_name', name);
+      window.CmaMemory?.saveNow();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1628,10 +1628,7 @@
       document.getElementById('attestDate').value = now.toLocaleDateString('fr-FR', options);
 
       // Chargement du nom sauvegardé
-      const savedName = localStorage.getItem('cma_apprentice_name');
-      if (savedName) {
-        document.getElementById('attestName').value = savedName;
-      }
+      
 
       initCanvas();
     });
